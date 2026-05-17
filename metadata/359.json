@@ -1,0 +1,32 @@
+{
+  "name": "ZSQUARED #359",
+  "description": "ZSQUARED is a collection of 1000 unique 1/1 generative fractal artworks. Each piece is a living animated Julia set defined by the equation z = z2 + c.",
+  "image": "https://commit01.github.io/zsquared/images_jpg/359.jpg",
+  "animation_url": "https://commit01.github.io/zsquared/html/359.html",
+  "attributes": [
+    {
+      "trait_type": "Palette",
+      "value": "Sage"
+    },
+    {
+      "trait_type": "Rarity",
+      "value": "Common"
+    },
+    {
+      "trait_type": "Form",
+      "value": "Drift"
+    },
+    {
+      "trait_type": "Motion",
+      "value": "Fast"
+    },
+    {
+      "trait_type": "Framing",
+      "value": "Wide"
+    },
+    {
+      "trait_type": "Rotation",
+      "value": "90 deg"
+    }
+  ]
+}

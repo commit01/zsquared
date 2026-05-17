@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>ZSQUARED #882</title>
+<style>html,body{margin:0;background:#000;overflow:hidden;width:100%;height:100%}
+canvas{display:block;width:100vmin;height:100vmin;margin:auto}</style></head>
+<body><canvas id="c" width="500" height="500"></canvas>
+<script>
+var cv=document.getElementById('c'),ctx=cv.getContext('2d');
+var W=500,H=500,MAX=90;
+var cRe=-0.835,cIm=0.152,zoom=2.0,rot=270;
+var stops=[[20, 18, 32], [80, 70, 130], [160, 150, 200], [240, 238, 250]];
+var iter=new Float32Array(W*H);
+for(var py=0;py<H;py++){for(var px=0;px<W;px++){
+ var x=(px-W/2)*zoom/W,y=(py-H/2)*zoom/H,n=0,zx=x,zy=y;
+ while(n<MAX&&(zx*zx+zy*zy)<4){var xt=zx*zx-zy*zy+cRe;zy=2*zx*zy+cIm;zx=xt;n++;}
+ var sm=n;
+ if(n<MAX){var l=Math.log(zx*zx+zy*zy)/2;sm=n+1-Math.log(l/Math.log(2))/Math.log(2);}
+ iter[py*W+px]=sm;
+}}
+function lerp(a,b,t){return a+(b-a)*t;}
+function samp(t){t=t-Math.floor(t);var s=t*(stops.length-1),i=Math.floor(s),f=s-i;
+ var a=stops[i],b=stops[Math.min(i+1,stops.length-1)];
+ return[lerp(a[0],b[0],f),lerp(a[1],b[1],f),lerp(a[2],b[2],f)];}
+var img=ctx.createImageData(W,H),phase=0;
+function draw(){var d=img.data;
+ for(var i=0;i<W*H;i++){var v=iter[i],p;
+  if(v>=MAX){p=stops[0];}else{p=samp(v/MAX*2.2+phase);}
+  var k=i*4;d[k]=p[0];d[k+1]=p[1];d[k+2]=p[2];d[k+3]=255;}
+ ctx.putImageData(img,0,0);}
+function loop(){phase+=0.006;draw();requestAnimationFrame(loop);}
+if(rot){cv.style.transform='rotate('+rot+'deg)';}
+loop();
+</script></body></html>
